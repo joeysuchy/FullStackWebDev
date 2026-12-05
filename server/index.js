@@ -1,18 +1,7 @@
-import express from 'express';
-import mongoose from 'mongoose';
+import { app } from './app.js'
+import { initDatabase } from './db/init.js'
 
-const app = express();
-const PORT = 3000;
+await initDatabase()
 
-await mongoose.connect('mongodb://localhost:27017/myapp');
-console.log('Connected to MongoDB');
-
-const Message = mongoose.model('Message', new mongoose.Schema({ text: String }));
-
-app.get('/', async (req, res) => {
-  let msg = await Message.findOne();
-  if (!msg) msg = await Message.create({ text: 'Hello from MongoDB!' });
-  res.json(msg);
-});
-
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+const PORT = process.env.PORT ?? 3000
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`))
