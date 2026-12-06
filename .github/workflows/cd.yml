@@ -45,3 +45,31 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/blog-frontend:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/blog-frontend:${{ env.TAG }}
+
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - name: Deploy backend to Cloud Run
+        uses: google-github-actions/deploy-cloudrun@v3
+        with:
+          service: blog-backend
+          region: us-east4
+          image: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/blog-backend:${{ env.TAG }}
+
+      - name: Deploy frontend to Cloud Run
+        uses: google-github-actions/deploy-cloudrun@v3
+        with:
+          service: blog-frontend
+          region: us-east4
+          image: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/blog-frontend:${{ env.TAG }}
