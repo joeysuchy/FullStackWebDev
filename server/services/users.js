@@ -16,8 +16,10 @@ export async function loginUser({ username, password }) {
   const isPasswordCorrect = await bcrypt.compare(password, user.password)
   if (!isPasswordCorrect) throw new Error('invalid username or password')
 
-  const token = jwt.sign({ sub: user._id }, process.env.JWT_SECRET, {
-    expiresIn: '24h',
-  })
+  const token = jwt.sign(
+    { sub: user._id, username: user.username },
+    process.env.JWT_SECRET,
+    { expiresIn: '24h' },
+  )
   return token
 }
