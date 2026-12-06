@@ -65,11 +65,11 @@ jobs:
         with:
           service: blog-backend
           region: us-east4
-          image: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/blog-backend:${{ env.TAG }}
+          image: us-east4-docker.pkg.dev/project-7cd111d1-6f2a-425e-b49/dockerhub/${{ secrets.DOCKERHUB_USERNAME }}/blog-backend:${{ env.TAG }}
 
       - name: Deploy frontend to Cloud Run
         uses: google-github-actions/deploy-cloudrun@v3
         with:
           service: blog-frontend
           region: us-east4
-          image: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/blog-frontend:${{ env.TAG }}
+          image: us-east4-docker.pkg.dev/project-7cd111d1-6f2a-425e-b49/dockerhub/${{ secrets.DOCKERHUB_USERNAME }}/blog-frontend:${{ env.TAG }}
