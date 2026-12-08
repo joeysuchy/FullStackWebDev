@@ -20,3 +20,9 @@ export async function createPost(token, post) {
   if (!res.ok) throw new Error('Failed to create post')
   return await res.json()
 }
+
+export async function getPost(id) {
+  const res = await fetch(`${BASE_URL}/api/v1/posts/${id}`)
+  if (!res.ok) throw new Error('Failed to load post')
+  return await res.json()
+}
