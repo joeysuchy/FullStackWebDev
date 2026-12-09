@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { jwtDecode } from 'jwt-decode'
 import { getPosts } from '../api/posts.js'
+import { Chat } from '../components/Chat.jsx'
 import { CreatePost } from '../components/CreatePost.jsx'
 import { PostList } from '../components/PostList.jsx'
 import { useAuth } from '../contexts/AuthContext.jsx'
@@ -27,7 +28,9 @@ export function Blog() {
           <Link to="/login">Log in</Link> | <Link to="/signup">Sign up</Link>
         </nav>
       )}
-      <br />
+      <hr />
+      <Chat />
+      <hr />
       <CreatePost />
       <hr />
       {postsQuery.isLoading && <p>Loading...</p>}
